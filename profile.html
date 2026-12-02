@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  姓名：杨祺轩
+  学号：24002120109
+  时间：2026-12-02
+  说明：个人中心（我的）——用户信息、收藏、设置
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 网易云音乐</title>
+  <link rel="stylesheet" href="css/yangqixuan.css">
+</head>
+<body data-page="profile">
+  <div class="yang_app">
+    <header class="yang_topbar" id="yang_topbar"></header>
+    <div class="yang_body">
+      <aside class="yang_sidebar" id="yang_sidebar"></aside>
+      <main class="yang_main" id="yang_main">
+        <div class="yang_container">
+          <div class="yang_profile_head" id="yang_profile_head"></div>
+
+          <div class="yang_stat_grid" id="yang_profile_stats"></div>
+
+          <section class="yang_section">
+            <div class="yang_section_head">
+              <h2 class="yang_section_title">我收藏的歌单</h2>
+            </div>
+            <div class="yang_card_grid" id="yang_like_grid"></div>
+          </section>
+
+          <section class="yang_section">
+            <div class="yang_section_head">
+              <h2 class="yang_section_title">设置</h2>
+            </div>
+            <div class="yang_about_block">
+              <p>登录状态：<strong id="yang_login_status">已登录</strong></p>
+              <p style="margin-top:12px">
+                <button class="yang_btn yang_btn_danger" id="yang_profile_logout">退出登录</button>
+                <a class="yang_btn" href="admin/index.html" style="margin-left:8px">进入后台管理</a>
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <footer class="yang_playerbar" id="yang_playerbar"></footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

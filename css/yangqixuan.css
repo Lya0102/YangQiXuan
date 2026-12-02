@@ -1,0 +1,2210 @@
+/*
+ * 姓名：杨祺轩
+ * 学号：24002120109
+ * 时间：2026-12-02
+ * 说明：网易云音乐还原网站全局样式（命名前缀 yang_）
+ */
+
+/* ============ 变量与重置 ============ */
+:root {
+  --yang-red: #c20c0c;
+  --yang-red-dark: #a70b0b;
+  --yang-red-light: #ec4141;
+  --yang-bg: #ffffff;
+  --yang-bg-soft: #f5f5f7;
+  --yang-sidebar-bg: #fafafa;
+  --yang-border: #ebebeb;
+  --yang-text: #333333;
+  --yang-text-sub: #666666;
+  --yang-text-mut: #999999;
+  --yang-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --yang-radius: 8px;
+  --yang-topbar-h: 64px;
+  --yang-player-h: 68px;
+  --yang-sidebar-w: 200px;
+  --yang-transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: var(--yang-text);
+  background: var(--yang-bg);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  outline: none;
+}
+
+img {
+  display: block;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+
+/* ============ 整体布局 ============ */
+.yang_app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.yang_body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.yang_main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding-bottom: 20px;
+  background: var(--yang-bg);
+}
+
+/* ============ 顶栏 ============ */
+.yang_topbar {
+  height: var(--yang-topbar-h);
+  background: linear-gradient(90deg, #a70b0b, var(--yang-red));
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 24px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+
+.yang_logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.yang_logo_icon {
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yang-red);
+}
+
+.yang_logo_icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.yang_topnav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+}
+
+.yang_topnav a {
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: var(--yang-transition);
+}
+
+.yang_topnav a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.yang_topnav a.yang_active {
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+}
+
+.yang_top_search {
+  display: flex;
+  align-items: center;
+  width: 220px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 17px;
+  padding: 0 14px;
+  transition: var(--yang-transition);
+}
+
+.yang_top_search:focus-within {
+  background: #fff;
+  border-color: #fff;
+}
+
+.yang_top_search svg {
+  width: 16px;
+  height: 16px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.yang_top_search:focus-within svg {
+  color: var(--yang-text-mut);
+}
+
+.yang_top_search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #fff;
+  margin-left: 6px;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.yang_top_search input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.yang_top_search:focus-within input {
+  color: var(--yang-text);
+}
+
+.yang_top_search:focus-within input::placeholder {
+  color: var(--yang-text-mut);
+}
+
+.yang_top_user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.yang_top_user .yang_avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--yang-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.yang_top_user .yang_login_link {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 4px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  transition: var(--yang-transition);
+}
+
+.yang_top_user .yang_login_link:hover {
+  background: #fff;
+  color: var(--yang-red);
+}
+
+.yang_user_name {
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.yang_user_dropdown {
+  position: relative;
+}
+
+.yang_user_menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: #fff;
+  border-radius: var(--yang-radius);
+  box-shadow: var(--yang-shadow);
+  min-width: 140px;
+  padding: 6px 0;
+  display: none;
+  z-index: 200;
+}
+
+.yang_user_menu.yang_show {
+  display: block;
+}
+
+.yang_user_menu a,
+.yang_user_menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 18px;
+  font-size: 13px;
+  color: var(--yang-text);
+  transition: var(--yang-transition);
+}
+
+.yang_user_menu a:hover,
+.yang_user_menu button:hover {
+  background: var(--yang-bg-soft);
+  color: var(--yang-red);
+}
+
+/* ============ 侧边栏 ============ */
+.yang_sidebar {
+  width: var(--yang-sidebar-w);
+  background: var(--yang-sidebar-bg);
+  border-right: 1px solid var(--yang-border);
+  overflow-y: auto;
+  flex-shrink: 0;
+  padding: 12px 0 20px;
+}
+
+.yang_side_group {
+  padding: 0 8px;
+  margin-bottom: 14px;
+}
+
+.yang_side_title {
+  font-size: 12px;
+  color: var(--yang-text-mut);
+  padding: 8px 12px 4px;
+}
+
+.yang_side_item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--yang-text);
+  transition: var(--yang-transition);
+  cursor: pointer;
+}
+
+.yang_side_item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--yang-text-sub);
+  flex-shrink: 0;
+}
+
+.yang_side_item:hover {
+  background: #f0f0f0;
+}
+
+.yang_side_item.yang_active {
+  background: #ebebeb;
+  font-weight: 600;
+  color: #000;
+}
+
+.yang_side_item .yang_side_name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yang_side_item .yang_side_count {
+  font-size: 11px;
+  color: var(--yang-text-mut);
+}
+
+/* ============ 主体内容通用 ============ */
+.yang_container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.yang_section {
+  margin-top: 28px;
+}
+
+.yang_section_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.yang_section_title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+}
+
+.yang_section_more {
+  font-size: 13px;
+  color: var(--yang-text-mut);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: var(--yang-transition);
+}
+
+.yang_section_more:hover {
+  color: var(--yang-red);
+}
+
+/* ============ 轮播图 ============ */
+.yang_banner {
+  margin-top: 20px;
+  position: relative;
+  border-radius: var(--yang-radius);
+  overflow: hidden;
+  height: 280px;
+  background: #eee;
+}
+
+.yang_banner_track {
+  position: relative;
+  height: 100%;
+  perspective: 1200px;
+}
+
+.yang_banner_item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.yang_banner_item.yang_active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.yang_banner_item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 四页不同切换特效 */
+.yang_banner_item.yang_active.yang_anim_1 { animation: yangAnimFade 0.8s ease; }
+.yang_banner_item.yang_active.yang_anim_2 { animation: yangAnimZoom 0.8s ease; }
+.yang_banner_item.yang_active.yang_anim_3 { animation: yangAnimSlide 0.8s ease; }
+.yang_banner_item.yang_active.yang_anim_4 { animation: yangAnimFlip 0.9s ease; }
+
+@keyframes yangAnimFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes yangAnimZoom {
+  from { opacity: 0; transform: scale(1.15); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes yangAnimSlide {
+  from { opacity: 0; transform: translateX(80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes yangAnimFlip {
+  from { opacity: 0; transform: rotateY(-50deg); }
+  to { opacity: 1; transform: rotateY(0); }
+}
+
+.yang_banner_dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.yang_banner_dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: var(--yang-transition);
+}
+
+.yang_banner_dot.yang_active {
+  background: #fff;
+  animation: yang_breathe 1.5s infinite;
+}
+
+@keyframes yang_breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+.yang_banner_prev,
+.yang_banner_next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--yang-transition);
+  font-size: 20px;
+}
+
+.yang_banner:hover .yang_banner_prev,
+.yang_banner:hover .yang_banner_next {
+  opacity: 1;
+}
+
+.yang_banner_prev { left: 0; border-radius: 0 8px 8px 0; }
+.yang_banner_next { right: 0; border-radius: 8px 0 0 8px; }
+
+/* ============ 歌单卡片网格 ============ */
+.yang_card_grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.yang_playlist_card {
+  cursor: pointer;
+  transition: var(--yang-transition);
+}
+
+.yang_playlist_card:hover {
+  transform: translateY(-4px);
+}
+
+.yang_playlist_card .yang_cover {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #ececec, #dcdcdc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c0c0c0;
+  font-size: 32px;
+}
+
+.yang_playlist_card .yang_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.yang_play_count {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.yang_card_name {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--yang-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.yang_card_name:hover {
+  color: var(--yang-text-sub);
+}
+
+/* ============ 歌曲列表 ============ */
+.yang_song_list {
+  border-top: 1px solid var(--yang-border);
+}
+
+.yang_song_item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: var(--yang-transition);
+  cursor: pointer;
+}
+
+.yang_song_item:nth-child(odd) {
+  background: #fafafa;
+}
+
+.yang_song_item:hover {
+  background: #f0f0f0;
+}
+
+.yang_song_item .yang_song_index {
+  width: 26px;
+  text-align: center;
+  color: var(--yang-text-mut);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.yang_song_item.yang_playing .yang_song_index,
+.yang_song_item:hover .yang_song_index {
+  color: var(--yang-red);
+}
+
+.yang_song_item .yang_cover {
+  width: 42px;
+  height: 42px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ececec, #dcdcdc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c0c0c0;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.yang_song_item .yang_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.yang_song_item .yang_song_name {
+  flex: 0 0 30%;
+  color: var(--yang-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yang_song_item .yang_song_artist {
+  flex: 0 0 22%;
+  color: var(--yang-text-sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yang_song_item .yang_song_album {
+  flex: 1;
+  color: var(--yang-text-mut);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yang_song_item .yang_song_duration {
+  color: var(--yang-text-mut);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* ============ 排行榜 ============ */
+.yang_rank_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.yang_rank_card {
+  background: var(--yang-bg-soft);
+  border-radius: var(--yang-radius);
+  padding: 16px;
+  transition: var(--yang-transition);
+}
+
+.yang_rank_card:hover {
+  box-shadow: var(--yang-shadow);
+}
+
+.yang_rank_card_head {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.yang_rank_card_head .yang_cover {
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ececec, #dcdcdc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c0c0c0;
+  font-size: 24px;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.yang_rank_card_head .yang_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.yang_rank_info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.yang_rank_title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+}
+
+.yang_rank_desc {
+  font-size: 12px;
+  color: var(--yang-text-mut);
+}
+
+.yang_rank_song {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  font-size: 13px;
+  color: var(--yang-text-sub);
+  cursor: pointer;
+  transition: var(--yang-transition);
+}
+
+.yang_rank_song:hover {
+  color: var(--yang-red);
+}
+
+.yang_rank_song .yang_rank_idx {
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+  color: var(--yang-text-mut);
+}
+
+.yang_rank_song:nth-child(-n + 3) .yang_rank_idx {
+  color: var(--yang-red);
+  font-weight: 700;
+}
+
+.yang_rank_song .yang_rank_name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============ 选项卡 ============ */
+.yang_tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.yang_tab {
+  padding: 6px 18px;
+  border-radius: 18px;
+  font-size: 14px;
+  color: var(--yang-text-sub);
+  background: #f2f2f2;
+  transition: var(--yang-transition);
+  white-space: nowrap;
+}
+
+.yang_tab:hover {
+  color: var(--yang-red);
+}
+
+.yang_tab.yang_active {
+  background: var(--yang-red);
+  color: #fff;
+}
+
+/* ============ 分页 ============ */
+.yang_pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 24px 0;
+}
+
+.yang_page_btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--yang-border);
+  color: var(--yang-text-sub);
+  font-size: 13px;
+  transition: var(--yang-transition);
+  background: #fff;
+}
+
+.yang_page_btn:hover {
+  border-color: var(--yang-red);
+  color: var(--yang-red);
+}
+
+.yang_page_btn.yang_active {
+  background: var(--yang-red);
+  color: #fff;
+  border-color: var(--yang-red);
+}
+
+.yang_page_btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============ 按钮 ============ */
+.yang_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  transition: var(--yang-transition);
+  border: 1px solid var(--yang-border);
+  color: var(--yang-text);
+  background: #fff;
+}
+
+.yang_btn:hover {
+  background: var(--yang-bg-soft);
+}
+
+.yang_btn_primary {
+  background: var(--yang-red);
+  color: #fff;
+  border-color: var(--yang-red);
+}
+
+.yang_btn_primary:hover {
+  background: var(--yang-red-dark);
+}
+
+.yang_btn_danger {
+  background: #fff;
+  color: #d33;
+  border-color: #d33;
+}
+
+.yang_btn_danger:hover {
+  background: #d33;
+  color: #fff;
+}
+
+/* ============ 详情页 ============ */
+.yang_detail_head {
+  display: flex;
+  gap: 24px;
+  margin-top: 20px;
+  padding: 24px;
+  background: var(--yang-bg-soft);
+  border-radius: var(--yang-radius);
+}
+
+.yang_detail_head .yang_cover {
+  width: 180px;
+  height: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ececec, #dcdcdc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c0c0c0;
+  font-size: 48px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.yang_detail_head .yang_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.yang_detail_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.yang_detail_tag {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--yang-red);
+  border: 1px solid var(--yang-red);
+  padding: 1px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.yang_detail_name {
+  font-size: 26px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 12px;
+}
+
+.yang_detail_meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--yang-text-sub);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.yang_detail_meta .yang_avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--yang-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.yang_detail_desc {
+  color: var(--yang-text-mut);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.yang_detail_actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ============ 评论区 ============ */
+.yang_comment_box {
+  margin-top: 20px;
+}
+
+.yang_comment_input_wrap {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.yang_comment_input_wrap textarea {
+  flex: 1;
+  height: 70px;
+  border: 1px solid var(--yang-border);
+  border-radius: 6px;
+  padding: 10px;
+  resize: none;
+  font-size: 13px;
+}
+
+.yang_comment_input_wrap textarea:focus {
+  border-color: var(--yang-red);
+}
+
+.yang_comment_item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--yang-border);
+}
+
+.yang_comment_avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--yang-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.yang_comment_body {
+  flex: 1;
+}
+
+.yang_comment_user {
+  font-size: 13px;
+  color: var(--yang-red);
+  margin-bottom: 4px;
+}
+
+.yang_comment_text {
+  font-size: 14px;
+  color: var(--yang-text);
+}
+
+.yang_comment_time {
+  font-size: 12px;
+  color: var(--yang-text-mut);
+  margin-top: 4px;
+}
+
+/* ============ 表单（登录/注册） ============ */
+.yang_auth_page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #a70b0b, #c20c0c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.yang_auth_card {
+  width: 380px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.yang_auth_logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--yang-red);
+  margin-bottom: 28px;
+}
+
+.yang_auth_logo svg {
+  width: 30px;
+  height: 30px;
+}
+
+.yang_auth_title {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 24px;
+  color: #000;
+}
+
+.yang_form_item {
+  margin-bottom: 18px;
+}
+
+.yang_form_item label {
+  display: block;
+  font-size: 13px;
+  color: var(--yang-text-sub);
+  margin-bottom: 6px;
+}
+
+.yang_form_item input {
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--yang-border);
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 14px;
+  transition: var(--yang-transition);
+}
+
+.yang_form_item input:focus {
+  border-color: var(--yang-red);
+}
+
+.yang_form_item input.yang_error {
+  border-color: #d33;
+}
+
+.yang_form_error {
+  font-size: 12px;
+  color: #d33;
+  margin-top: 4px;
+  display: none;
+}
+
+.yang_form_item.yang_has_error .yang_form_error {
+  display: block;
+}
+
+.yang_captcha_row {
+  display: flex;
+  gap: 10px;
+}
+
+.yang_captcha_row input {
+  flex: 1;
+}
+
+.yang_captcha_canvas {
+  width: 100px;
+  height: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #f2f2f2;
+  flex-shrink: 0;
+}
+
+.yang_form_links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--yang-text-sub);
+  margin-bottom: 18px;
+}
+
+.yang_form_links a {
+  color: var(--yang-red);
+}
+
+.yang_auth_submit {
+  width: 100%;
+  height: 42px;
+  border-radius: 21px;
+  background: var(--yang-red);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: var(--yang-transition);
+}
+
+.yang_auth_submit:hover {
+  background: var(--yang-red-dark);
+}
+
+.yang_auth_switch {
+  text-align: center;
+  font-size: 13px;
+  color: var(--yang-text-sub);
+  margin-top: 16px;
+}
+
+.yang_auth_switch a {
+  color: var(--yang-red);
+}
+
+/* ============ 搜索页 ============ */
+.yang_search_head {
+  padding: 20px 0 12px;
+  border-bottom: 1px solid var(--yang-border);
+  margin-bottom: 16px;
+}
+
+.yang_search_head h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 4px;
+}
+
+.yang_search_head p {
+  font-size: 13px;
+  color: var(--yang-text-mut);
+}
+
+.yang_history {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.yang_history_title {
+  font-size: 13px;
+  color: var(--yang-text-sub);
+}
+
+.yang_history_tag {
+  padding: 3px 14px;
+  background: #f2f2f2;
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--yang-text-sub);
+  cursor: pointer;
+  transition: var(--yang-transition);
+}
+
+.yang_history_tag:hover {
+  color: var(--yang-red);
+  background: #fdecec;
+}
+
+.yang_empty {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--yang-text-mut);
+  font-size: 14px;
+}
+
+/* ============ 个人中心 ============ */
+.yang_profile_head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 24px;
+  background: var(--yang-bg-soft);
+  border-radius: var(--yang-radius);
+  margin-top: 20px;
+}
+
+.yang_profile_avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--yang-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.yang_profile_info .yang_profile_name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #000;
+}
+
+.yang_profile_info .yang_profile_sub {
+  font-size: 13px;
+  color: var(--yang-text-mut);
+  margin-top: 4px;
+}
+
+.yang_stat_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.yang_stat_card {
+  background: var(--yang-bg-soft);
+  border-radius: var(--yang-radius);
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--yang-transition);
+}
+
+.yang_stat_card:hover {
+  box-shadow: var(--yang-shadow);
+  transform: translateY(-2px);
+}
+
+.yang_stat_num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--yang-red);
+}
+
+.yang_stat_label {
+  font-size: 13px;
+  color: var(--yang-text-sub);
+  margin-top: 4px;
+}
+
+/* ============ 关于页 ============ */
+.yang_about {
+  padding: 40px 0;
+}
+
+.yang_about_logo {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--yang-red);
+  margin-bottom: 8px;
+}
+
+.yang_about_sub {
+  text-align: center;
+  color: var(--yang-text-mut);
+  margin-bottom: 32px;
+}
+
+.yang_about_block {
+  background: var(--yang-bg-soft);
+  border-radius: var(--yang-radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.yang_about_block h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 12px;
+}
+
+.yang_about_block p,
+.yang_about_block li {
+  font-size: 14px;
+  color: var(--yang-text-sub);
+  line-height: 1.8;
+}
+
+/* ============ 播放条 ============ */
+.yang_playerbar {
+  height: var(--yang-player-h);
+  background: #fff;
+  border-top: 1px solid var(--yang-border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+  z-index: 100;
+}
+
+.yang_player_song {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.yang_player_song .yang_cover {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ececec, #dcdcdc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c0c0c0;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.yang_player_song .yang_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.yang_player_song_info {
+  min-width: 0;
+}
+
+.yang_player_song_name {
+  font-size: 13px;
+  color: var(--yang-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yang_player_song_artist {
+  font-size: 12px;
+  color: var(--yang-text-mut);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yang_player_center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.yang_player_controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.yang_player_ctrl {
+  color: var(--yang-text);
+  transition: var(--yang-transition);
+  display: flex;
+  align-items: center;
+}
+
+.yang_player_ctrl svg {
+  width: 22px;
+  height: 22px;
+}
+
+.yang_player_ctrl:hover {
+  color: var(--yang-red);
+}
+
+.yang_player_ctrl.yang_play_btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--yang-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yang_player_ctrl.yang_play_btn:hover {
+  background: var(--yang-red-dark);
+  color: #fff;
+}
+
+.yang_player_progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.yang_player_time {
+  font-size: 12px;
+  color: var(--yang-text-mut);
+  flex-shrink: 0;
+}
+
+.yang_progress_bar {
+  flex: 1;
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+}
+
+.yang_progress_fill {
+  height: 100%;
+  background: var(--yang-red);
+  border-radius: 2px;
+  width: 0%;
+}
+
+.yang_player_right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.yang_player_ctrl svg.yang_small {
+  width: 18px;
+  height: 18px;
+}
+
+/* ============ AI 助手悬浮窗 ============ */
+.yang_ai_fab {
+  position: fixed;
+  right: 24px;
+  bottom: 90px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--yang-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(194, 12, 12, 0.4);
+  z-index: 300;
+  transition: var(--yang-transition);
+}
+
+.yang_ai_fab:hover {
+  transform: scale(1.08);
+}
+
+.yang_ai_fab svg {
+  width: 26px;
+  height: 26px;
+}
+
+.yang_ai_panel {
+  position: fixed;
+  right: 24px;
+  bottom: 150px;
+  width: 340px;
+  height: 440px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 300;
+}
+
+.yang_ai_panel.yang_show {
+  display: flex;
+}
+
+.yang_ai_head {
+  background: var(--yang-red);
+  color: #fff;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.yang_ai_close {
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.yang_ai_messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yang_ai_msg {
+  max-width: 80%;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.yang_ai_msg.yang_ai_user {
+  align-self: flex-end;
+  background: var(--yang-red);
+  color: #fff;
+  border-bottom-right-radius: 2px;
+}
+
+.yang_ai_msg.yang_ai_bot {
+  align-self: flex-start;
+  background: #f2f2f2;
+  color: var(--yang-text);
+  border-bottom-left-radius: 2px;
+}
+
+.yang_ai_input {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--yang-border);
+}
+
+.yang_ai_input input {
+  flex: 1;
+  height: 36px;
+  border: 1px solid var(--yang-border);
+  border-radius: 18px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.yang_ai_input button {
+  padding: 0 16px;
+  border-radius: 18px;
+  background: var(--yang-red);
+  color: #fff;
+  font-size: 13px;
+}
+
+/* ============ 返回顶部 ============ */
+.yang_back_top {
+  position: fixed;
+  right: 24px;
+  bottom: 150px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--yang-border);
+  color: var(--yang-text-sub);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--yang-shadow);
+  z-index: 200;
+  transition: var(--yang-transition);
+}
+
+.yang_back_top.yang_show {
+  display: flex;
+}
+
+.yang_back_top:hover {
+  color: var(--yang-red);
+  border-color: var(--yang-red);
+}
+
+/* ============ 提示 toast ============ */
+.yang_toast {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 13px;
+  z-index: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.yang_toast.yang_show {
+  opacity: 1;
+}
+
+/* ============ 加载动画 ============ */
+.yang_loading {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--yang-text-mut);
+}
+
+.yang_spinner {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #eee;
+  border-top-color: var(--yang-red);
+  border-radius: 50%;
+  animation: yang_spin 0.8s linear infinite;
+}
+
+@keyframes yang_spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============ 响应式（简单适配） ============ */
+@media (max-width: 1200px) {
+  .yang_card_grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .yang_sidebar {
+    display: none;
+  }
+  .yang_card_grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .yang_rank_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============ 封面占位符（图片缺失时显示音乐符号） ============ */
+.yang_cover {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ececec, #dcdcdc);
+}
+
+.yang_cover .yang_cover_note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c0c0c0;
+}
+
+.yang_cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.yang_song_item .yang_cover {
+  font-size: 18px;
+}
+
+.yang_player_song .yang_cover {
+  font-size: 16px;
+}
+
+/* ============ 后台管理 ============ */
+.yang_admin_page {
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+.yang_admin_layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.yang_admin_sidebar {
+  width: 220px;
+  background: #001529;
+  color: #c8cdd4;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.yang_admin_logo {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yang_admin_logo svg {
+  width: 24px;
+  height: 24px;
+}
+
+.yang_admin_nav {
+  flex: 1;
+  padding: 12px 0;
+}
+
+.yang_admin_nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  color: #c8cdd4;
+  font-size: 14px;
+  transition: var(--yang-transition);
+}
+
+.yang_admin_nav a svg {
+  width: 16px;
+  height: 16px;
+}
+
+.yang_admin_nav a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.yang_admin_nav a.yang_active {
+  color: #fff;
+  background: var(--yang-red);
+}
+
+.yang_admin_main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.yang_admin_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.yang_admin_title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+}
+
+.yang_admin_user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+.yang_admin_user .yang_avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--yang-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.yang_admin_card {
+  background: #fff;
+  border-radius: var(--yang-radius);
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+
+.yang_admin_toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.yang_admin_toolbar input,
+.yang_admin_toolbar select {
+  height: 36px;
+  border: 1px solid var(--yang-border);
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.yang_admin_toolbar .yang_spacer {
+  flex: 1;
+}
+
+.yang_table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.yang_table th,
+.yang_table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--yang-border);
+  font-size: 13px;
+}
+
+.yang_table th {
+  background: #fafafa;
+  color: var(--yang-text-sub);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.yang_table tr:hover td {
+  background: #fafafa;
+}
+
+.yang_table .yang_table_actions {
+  display: flex;
+  gap: 8px;
+}
+
+.yang_table .yang_table_actions button {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  transition: var(--yang-transition);
+}
+
+.yang_btn_sm_edit {
+  color: #1890ff;
+  border: 1px solid #1890ff;
+}
+
+.yang_btn_sm_edit:hover {
+  background: #1890ff;
+  color: #fff;
+}
+
+.yang_btn_sm_del {
+  color: #d33;
+  border: 1px solid #d33;
+}
+
+.yang_btn_sm_del:hover {
+  background: #d33;
+  color: #fff;
+}
+
+/* 统计卡片 */
+.yang_dash_cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.yang_dash_card {
+  background: #fff;
+  border-radius: var(--yang-radius);
+  padding: 22px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.yang_dash_card .yang_dash_num {
+  font-size: 30px;
+  font-weight: 700;
+  color: #000;
+}
+
+.yang_dash_card .yang_dash_label {
+  font-size: 13px;
+  color: var(--yang-text-mut);
+  margin-top: 6px;
+}
+
+.yang_chart_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.yang_chart_box {
+  background: #fff;
+  border-radius: var(--yang-radius);
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.yang_chart_box h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 12px;
+}
+
+.yang_chart {
+  width: 100%;
+  height: 300px;
+}
+
+/* 模态框 */
+.yang_modal_mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.yang_modal_mask.yang_show {
+  display: flex;
+}
+
+.yang_modal {
+  width: 440px;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.yang_modal h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #000;
+}
+
+.yang_modal .yang_form_item {
+  margin-bottom: 14px;
+}
+
+.yang_modal_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* 后台登录页 */
+.yang_admin_login {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #001529, #003a70);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yang_admin_login .yang_auth_card {
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* ============ 歌曲详情浮层（点击播放条歌曲信息打开） ============ */
+.yang_player_song {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px;
+  margin: -4px;
+  transition: var(--yang-transition);
+}
+
+.yang_player_song:hover {
+  background: var(--yang-bg-soft);
+}
+
+.yang_song_detail_mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 600;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.yang_song_detail_mask.yang_show {
+  display: flex;
+}
+
+.yang_song_detail_panel {
+  position: relative;
+  width: 620px;
+  max-width: 92vw;
+  background: linear-gradient(135deg, #2b2b2b, #1a1a1a);
+  border-radius: 14px;
+  padding: 44px 40px;
+  display: flex;
+  gap: 36px;
+  color: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: yangFadeUp 0.35s ease;
+}
+
+@keyframes yangFadeUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.yang_song_detail_close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--yang-transition);
+}
+
+.yang_song_detail_close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.yang_song_detail_close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.yang_song_detail_cover {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #444, #222);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 48px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.yang_song_detail_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yang_song_detail_info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.yang_song_detail_name {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.yang_song_detail_artist {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 8px;
+}
+
+.yang_song_detail_album {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 22px;
+}
+
+.yang_song_detail_stats {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.yang_dot {
+  margin: 0 8px;
+}
+
+/* ============ 频道页（主播电台 / 歌手 / 新碟上架） ============ */
+.yang_section_sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #999;
+}
+
+.yang_card_desc {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yang_channel_block {
+  margin-top: 28px;
+}
+
+.yang_artist_card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px;
+  background: var(--yang-bg-soft);
+  border-radius: 10px;
+}
+
+.yang_artist_avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #ececec, #dcdcdc);
+}
+
+.yang_artist_avatar .yang_cover {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  font-size: 40px;
+}
+
+.yang_artist_name {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--yang-text);
+}
+
+.yang_artist_meta {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #999;
+}

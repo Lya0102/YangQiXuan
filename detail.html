@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  姓名：杨祺轩
+  学号：24002120109
+  时间：2026-12-02
+  说明：歌单详情页（三级页面）——URL 传参取 id、歌曲列表、评论、相关推荐
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网易云音乐 - 歌单详情</title>
+  <link rel="stylesheet" href="css/yangqixuan.css">
+</head>
+<body data-page="detail">
+  <div class="yang_app">
+    <header class="yang_topbar" id="yang_topbar"></header>
+    <div class="yang_body">
+      <aside class="yang_sidebar" id="yang_sidebar"></aside>
+      <main class="yang_main" id="yang_main">
+        <div class="yang_container">
+          <div id="yang_detail_head"></div>
+
+          <!-- 歌曲列表 -->
+          <section class="yang_section">
+            <div class="yang_section_head">
+              <h2 class="yang_section_title">歌曲列表</h2>
+            </div>
+            <div class="yang_song_list" id="yang_detail_songs"></div>
+          </section>
+
+          <!-- 评论区 -->
+          <section class="yang_section">
+            <div class="yang_section_head">
+              <h2 class="yang_section_title">评论</h2>
+            </div>
+            <div class="yang_comment_box">
+              <div class="yang_comment_input_wrap">
+                <textarea id="yang_comment_input" placeholder="写下你的评论…"></textarea>
+                <button class="yang_btn yang_btn_primary" id="yang_comment_submit">发表评论</button>
+              </div>
+              <div id="yang_comment_list"></div>
+            </div>
+          </section>
+
+          <!-- 相关推荐 -->
+          <section class="yang_section">
+            <div class="yang_section_head">
+              <h2 class="yang_section_title">相关推荐</h2>
+            </div>
+            <div class="yang_card_grid" id="yang_related_grid"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <footer class="yang_playerbar" id="yang_playerbar"></footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  姓名：杨祺轩
+  学号：24002120109
+  时间：2026-12-02
+  说明：注册页——表单校验（含正则）、图形验证码、注册接口
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 - 网易云音乐</title>
+  <link rel="stylesheet" href="css/yangqixuan.css">
+</head>
+<body data-page="register" class="yang_auth_page">
+  <div class="yang_auth_card">
+    <div class="yang_auth_logo">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      网易云音乐
+    </div>
+    <h2 class="yang_auth_title">注册</h2>
+
+    <form id="yang_register_form" novalidate>
+      <div class="yang_form_item" id="yang_reg_username_item">
+        <label>用户名</label>
+        <input type="text" id="yang_reg_username" placeholder="3-16 位字母、数字或下划线">
+        <div class="yang_form_error">用户名需为 3-16 位字母/数字/下划线</div>
+      </div>
+      <div class="yang_form_item" id="yang_reg_nickname_item">
+        <label>昵称</label>
+        <input type="text" id="yang_reg_nickname" placeholder="你的昵称（可留空）">
+        <div class="yang_form_error"></div>
+      </div>
+      <div class="yang_form_item" id="yang_reg_email_item">
+        <label>邮箱</label>
+        <input type="email" id="yang_reg_email" placeholder="example@mail.com">
+        <div class="yang_form_error">邮箱格式不正确</div>
+      </div>
+      <div class="yang_form_item" id="yang_reg_password_item">
+        <label>密码</label>
+        <input type="password" id="yang_reg_password" placeholder="至少 6 位，含字母和数字">
+        <div class="yang_form_error">密码需至少 6 位且包含字母和数字</div>
+      </div>
+      <div class="yang_form_item" id="yang_reg_confirm_item">
+        <label>确认密码</label>
+        <input type="password" id="yang_reg_confirm" placeholder="再次输入密码">
+        <div class="yang_form_error">两次输入的密码不一致</div>
+      </div>
+      <div class="yang_form_item" id="yang_reg_captcha_item">
+        <label>验证码</label>
+        <div class="yang_captcha_row">
+          <input type="text" id="yang_reg_captcha" placeholder="输入验证码" maxlength="4">
+          <canvas class="yang_captcha_canvas" id="yang_reg_canvas" width="100" height="40" title="点击刷新"></canvas>
+        </div>
+        <div class="yang_form_error">验证码错误</div>
+      </div>
+
+      <button type="submit" class="yang_auth_submit">注册</button>
+    </form>
+
+    <div class="yang_auth_switch">已有账号？<a href="login.html">去登录</a></div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

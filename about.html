@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  姓名：杨祺轩
+  学号：24002120109
+  时间：2026-12-02
+  说明：关于/帮助页——项目介绍、技术栈、功能说明
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于 - 网易云音乐</title>
+  <link rel="stylesheet" href="css/yangqixuan.css">
+</head>
+<body data-page="about">
+  <div class="yang_app">
+    <header class="yang_topbar" id="yang_topbar"></header>
+    <div class="yang_body">
+      <aside class="yang_sidebar" id="yang_sidebar"></aside>
+      <main class="yang_main" id="yang_main">
+        <div class="yang_container yang_about">
+          <div class="yang_about_logo">网易云音乐 · 还原网站</div>
+          <div class="yang_about_sub">高级网页设计 I 三级项目 · 杨祺轩 · 24002120109</div>
+
+          <div class="yang_about_block">
+            <h3>项目简介</h3>
+            <p>本项目以网易云音乐电脑版为原型，使用 HTML5、CSS3 与原生 JavaScript（ES6+）一比一还原其核心界面与交互，并配套 Node.js + Express + SQLite 实现完整后端接口与后台管理系统。</p>
+          </div>
+
+          <div class="yang_about_block">
+            <h3>技术架构</h3>
+            <ul>
+              <li>前端：HTML5 + CSS3（Flex/Grid 布局、transition/animation/canvas 动画）+ 原生 JavaScript（fetch 数据驱动渲染）</li>
+              <li>后端：Node.js + Express + SQLite（内置 node:sqlite）</li>
+              <li>图表：ECharts（本地化引入）</li>
+              <li>鉴权：HMAC 签名 token + 密码 scrypt 加密存储</li>
+              <li>AI：服务端调用大模型（DeepSeek 兼容接口，密钥不暴露前端）</li>
+            </ul>
+          </div>
+
+          <div class="yang_about_block">
+            <h3>主要功能</h3>
+            <ul>
+              <li>首页：导航、轮播图、推荐歌单、最新音乐、排行榜</li>
+              <li>歌单列表页：分类筛选（tab）、卡片列表、分页</li>
+              <li>歌单详情页：URL 传参取 id、歌曲列表、评论、相关推荐</li>
+              <li>登录/注册：表单校验、图形验证码、密码加密、状态保持</li>
+              <li>搜索结果页：关键词搜索、结果过滤、搜索历史</li>
+              <li>个人中心：用户信息、收藏歌单、设置</li>
+              <li>后台管理：仪表盘图表、歌曲/歌单/用户/评论增删改查</li>
+              <li>AI 音乐助手：右下角悬浮入口，智能推荐歌曲</li>
+            </ul>
+          </div>
+
+          <div class="yang_about_block">
+            <h3>AI 大模型调用说明</h3>
+            <p>项目接入「AI 音乐助手」，通过后端 <code>/api/ai/chat</code> 接口调用大模型，用于歌曲/歌单智能推荐问答。密钥仅保存在服务端 config.js 中，前端不暴露。未配置密钥时自动降级为本地模拟回复，保证功能可演示。</p>
+          </div>
+
+          <div class="yang_about_block">
+            <h3>运行说明</h3>
+            <ul>
+              <li>进入 backend 目录执行 <code>npm install</code> 安装依赖</li>
+              <li>执行 <code>npm start</code> 启动服务</li>
+              <li>浏览器访问 <code>http://localhost:3109</code></li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+    <footer class="yang_playerbar" id="yang_playerbar"></footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+  姓名：杨祺轩
+  学号：24002120109
+  时间：2026-12-02
+  说明：首页（一级页面）——导航、轮播图、推荐歌单、最新音乐、排行榜
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网易云音乐 - 发现音乐</title>
+  <link rel="stylesheet" href="css/yangqixuan.css">
+</head>
+<body data-page="index">
+  <div class="yang_app">
+    <header class="yang_topbar" id="yang_topbar"></header>
+    <div class="yang_body">
+      <aside class="yang_sidebar" id="yang_sidebar"></aside>
+      <main class="yang_main" id="yang_main">
+        <div class="yang_container">
+          <!-- 轮播图 -->
+          <div class="yang_banner" id="yang_banner">
+            <div class="yang_banner_track" id="yang_banner_track">
+              <div class="yang_banner_item yang_anim_1"><img src="images/banner/banner_1.gif" alt="轮播图1"></div>
+              <div class="yang_banner_item yang_anim_2"><img src="images/banner/banner_2.gif" alt="轮播图2"></div>
+              <div class="yang_banner_item yang_anim_3"><img src="images/banner/banner_3.gif" alt="轮播图3"></div>
+              <div class="yang_banner_item yang_anim_4"><img src="images/banner/banner_4.gif" alt="轮播图4"></div>
+            </div>
+            <button class="yang_banner_prev" id="yang_banner_prev">‹</button>
+            <button class="yang_banner_next" id="yang_banner_next">›</button>
+            <div class="yang_banner_dots" id="yang_banner_dots"></div>
+          </div>
+
+          <!-- 推荐歌单 -->
+          <section class="yang_section">
+            <div class="yang_section_head">
+              <h2 class="yang_section_title">推荐歌单</h2>
+              <a class="yang_section_more" href="list.html">更多 ›</a>
+            </div>
+            <div class="yang_card_grid" id="yang_recommend_grid"></div>
+          </section>
+
+          <!-- 最新音乐 -->
+          <section class="yang_section">
+            <div class="yang_section_head">
+              <h2 class="yang_section_title">最新音乐</h2>
+              <a class="yang_section_more" href="search.html">查看全部 ›</a>
+            </div>
+            <div class="yang_song_list" id="yang_latest_songs"></div>
+          </section>
+
+          <!-- 排行榜 -->
+          <section class="yang_section" id="rank">
+            <div class="yang_section_head">
+              <h2 class="yang_section_title">排行榜</h2>
+            </div>
+            <div class="yang_rank_grid" id="yang_rank_grid"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <footer class="yang_playerbar" id="yang_playerbar"></footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

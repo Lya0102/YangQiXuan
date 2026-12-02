@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  姓名：杨祺轩
+  学号：24002120109
+  时间：2026-12-02
+  说明：歌单列表页（二级页面）——分类筛选、卡片列表、分页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网易云音乐 - 歌单</title>
+  <link rel="stylesheet" href="css/yangqixuan.css">
+</head>
+<body data-page="list">
+  <div class="yang_app">
+    <header class="yang_topbar" id="yang_topbar"></header>
+    <div class="yang_body">
+      <aside class="yang_sidebar" id="yang_sidebar"></aside>
+      <main class="yang_main" id="yang_main">
+        <div class="yang_container">
+          <section class="yang_section">
+            <div class="yang_section_head">
+              <h2 class="yang_section_title">精选歌单</h2>
+            </div>
+            <div class="yang_tabs" id="yang_tag_tabs"></div>
+            <div class="yang_card_grid" id="yang_playlist_grid" style="margin-top:20px"></div>
+            <div class="yang_pagination" id="yang_pagination"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <footer class="yang_playerbar" id="yang_playerbar"></footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>

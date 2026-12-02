@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  姓名：杨祺轩
+  学号：24002120109
+  时间：2026-12-02
+  说明：后台-仪表盘（ECharts 图表，数据来自统计接口）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 - 后台</title>
+  <link rel="stylesheet" href="../css/yangqixuan.css">
+</head>
+<body data-page="dashboard" class="yang_admin_page">
+  <div class="yang_admin_layout">
+    <aside class="yang_admin_sidebar" id="yang_admin_sidebar"></aside>
+    <main class="yang_admin_main">
+      <div class="yang_admin_header" id="yang_admin_header"></div>
+      <div class="yang_dash_cards" id="yang_dash_cards"></div>
+      <div class="yang_chart_grid">
+        <div class="yang_chart_box">
+          <h3>各分类歌单数量</h3>
+          <div class="yang_chart" id="yang_chart_tag"></div>
+        </div>
+        <div class="yang_chart_box">
+          <h3>近 7 天新增歌曲数量</h3>
+          <div class="yang_chart" id="yang_chart_trend"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/lib/echarts.min.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="admin.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

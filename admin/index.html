@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+  姓名：杨祺轩
+  学号：24002120109
+  时间：2026-12-02
+  说明：后台管理登录页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台登录 - 网易云音乐</title>
+  <link rel="stylesheet" href="../css/yangqixuan.css">
+</head>
+<body data-page="admin-login" class="yang_admin_login">
+  <div class="yang_auth_card">
+    <div class="yang_auth_logo">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      网易云音乐 · 后台
+    </div>
+    <h2 class="yang_auth_title">后台管理登录</h2>
+
+    <form id="yang_admin_login_form" novalidate>
+      <div class="yang_form_item">
+        <label>用户名</label>
+        <input type="text" id="yang_admin_username" placeholder="请输入管理员用户名">
+      </div>
+      <div class="yang_form_item">
+        <label>密码</label>
+        <input type="password" id="yang_admin_password" placeholder="请输入密码">
+      </div>
+      <button type="submit" class="yang_auth_submit">登录</button>
+    </form>
+
+    <div class="yang_auth_switch">
+      默认管理员：admin / admin123
+    </div>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

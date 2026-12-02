@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  姓名：杨祺轩
+  学号：24002120109
+  时间：2026-12-02
+  说明：搜索结果页——关键词搜索、结果过滤、搜索历史（本地存储）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索 - 网易云音乐</title>
+  <link rel="stylesheet" href="css/yangqixuan.css">
+</head>
+<body data-page="search">
+  <div class="yang_app">
+    <header class="yang_topbar" id="yang_topbar"></header>
+    <div class="yang_body">
+      <aside class="yang_sidebar" id="yang_sidebar"></aside>
+      <main class="yang_main" id="yang_main">
+        <div class="yang_container">
+          <div class="yang_search_head">
+            <h2 id="yang_search_title">搜索结果</h2>
+            <p id="yang_search_sub"></p>
+          </div>
+
+          <!-- 搜索历史 -->
+          <div class="yang_history" id="yang_history"></div>
+
+          <!-- 结果过滤选项卡 -->
+          <div class="yang_tabs" id="yang_result_tabs">
+            <button class="yang_tab yang_active" data-type="song">歌曲</button>
+            <button class="yang_tab" data-type="playlist">歌单</button>
+          </div>
+
+          <div id="yang_result_box" style="margin-top:16px"></div>
+          <div class="yang_pagination" id="yang_pagination"></div>
+        </div>
+      </main>
+    </div>
+    <footer class="yang_playerbar" id="yang_playerbar"></footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
