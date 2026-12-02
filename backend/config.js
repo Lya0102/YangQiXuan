@@ -22,11 +22,11 @@ module.exports = {
   // token 有效期（毫秒），7 天
   TOKEN_EXPIRES: 7 * 24 * 60 * 60 * 1000,
 
-  // LLM 大模型配置（默认使用 DeepSeek 的 OpenAI 兼容接口）
+  // LLM 大模型配置（七牛云 AI 大模型平台，OpenAI 兼容接口）
   AI: {
-    BASE_URL: 'https://api.deepseek.com',
+    BASE_URL: 'https://api.qnaigc.com/v1',
     // API Key 从环境变量/.env 读取（留空时 AI 接口返回本地模拟回复）
-    API_KEY: process.env.DEEPSEEK_API_KEY || '',
-    MODEL: 'deepseek-chat',
+    API_KEY: process.env.AI_API_KEY || '',
+    MODEL: 'qiniu/conatus-free',
   },
 };
