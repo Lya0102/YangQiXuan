@@ -167,6 +167,7 @@ const yangIcons = {
   ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',
   playBtn: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 12v4"/></svg>',
 };
 
 // ============ 页面骨架注入 ============
@@ -220,8 +221,8 @@ function yangRenderChrome() {
         <a class="yang_side_item ${['index', 'list', 'detail', 'search'].includes(page) ? 'yang_active' : ''}" href="index.html">
           ${yangIcons.discover}<span class="yang_side_name">发现音乐</span>
         </a>
-        <a class="yang_side_item" href="about.html">${yangIcons.music}<span class="yang_side_name">私人FM</span></a>
-        <a class="yang_side_item" href="about.html">${yangIcons.list}<span class="yang_side_name">视频</span></a>
+        <a class="yang_side_item ${page === 'radio' ? 'yang_active' : ''}" href="channel.html?type=radio">${yangIcons.music}<span class="yang_side_name">私人FM</span></a>
+        <a class="yang_side_item ${page === 'artist' ? 'yang_active' : ''}" href="channel.html?type=artist">${yangIcons.list}<span class="yang_side_name">视频</span></a>
       </div>
       <div class="yang_side_group">
         <div class="yang_side_title">我的音乐</div>
@@ -233,6 +234,11 @@ function yangRenderChrome() {
       <div class="yang_side_group">
         <div class="yang_side_title">收藏的歌单</div>
         <div id="yang_side_playlists"></div>
+      </div>
+      <div class="yang_side_group">
+        <a class="yang_side_item ${page === 'about' ? 'yang_active' : ''}" href="about.html">
+          ${yangIcons.info}<span class="yang_side_name">关于</span>
+        </a>
       </div>
     `;
     yangLoadSidePlaylists();

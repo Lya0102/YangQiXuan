@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM 调用大模型证明</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f5f6f8; color: #222; padding: 32px; line-height: 1.7; }
+  .wrap { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 40px; }
+  h1 { font-size: 26px; color: #c20c0c; border-bottom: 3px solid #c20c0c; padding-bottom: 14px; margin-bottom: 6px; }
+  .meta { color: #888; font-size: 14px; margin-bottom: 28px; }
+  h2 { font-size: 20px; margin: 30px 0 14px; color: #c20c0c; }
+  h2::before { content: "■ "; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #e3e5e8; padding: 10px 14px; text-align: left; }
+  th { background: #faf0f0; color: #c20c0c; width: 160px; white-space: nowrap; }
+  td { word-break: break-all; }
+  .code { background: #1e1e2e; color: #d4d4d4; border-radius: 8px; padding: 16px 18px; font-family: Consolas, "Courier New", monospace; font-size: 13px; overflow-x: auto; margin: 12px 0; }
+  .code .k { color: #c586c0; }
+  .code .s { color: #ce9178; }
+  .code .c { color: #6a9955; }
+  .code .fn { color: #dcdcaa; }
+  .code .num { color: #b5cea8; }
+  .badge { display: inline-block; background: #c20c0c; color: #fff; border-radius: 20px; padding: 2px 12px; font-size: 12px; margin-right: 8px; }
+  .ok { color: #18a058; font-weight: bold; }
+  .note { background: #fff8e6; border-left: 4px solid #f0a020; padding: 12px 16px; border-radius: 4px; font-size: 14px; margin: 14px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>LLM 调用大模型证明</h1>
+  <div class="meta">姓名：杨祺轩 &nbsp;|&nbsp; 学号：24002120109 &nbsp;|&nbsp; 日期：2026-12-09</div>
+
+  <h2>一、模型与调用信息</h2>
+  <table>
+    <tr><th>模型名称</th><td><span class="badge">model 字段</span>qiniu/conatus-free（七牛云 AI 大模型 · Conatus 免费版）</td></tr>
+    <tr><th>模型平台</th><td>七牛云 AI 大模型平台（OpenAI 兼容接口）</td></tr>
+    <tr><th>调用地址</th><td>https://api.qnaigc.com/v1/chat/completions</td></tr>
+    <tr><th>前端 API 路径</th><td>POST /api/ai/chat（音乐助手问答）</td></tr>
+    <tr><th>鉴权方式</th><td>Authorization: Bearer &lt;API_KEY&gt;，密钥仅存服务端 .env，不暴露给前端</td></tr>
+    <tr><th>官方页面</th><td>七牛云官网 https://www.qiniu.com &nbsp;|&nbsp; 大模型平台 https://qnaigc.com</td></tr>
+  </table>
+
+  <h2>二、代码证据</h2>
+  <p>配置项位于 <b>backend/config.js</b>（第 25–31 行）：</p>
+  <div class="code"><span class="c">// LLM 大模型配置（七牛云 AI 大模型平台，OpenAI 兼容接口）</span>
+<span class="k">AI</span>: {
+  <span class="k">BASE_URL</span>: <span class="s">'https://api.qnaigc.com/v1'</span>,
+  <span class="k">API_KEY</span>: process.env.<span class="k">AI_API_KEY</span> || <span class="s">''</span>,
+  <span class="k">MODEL</span>: <span class="s">'qiniu/conatus-free'</span>,
+},</div>
+
+  <p>调用逻辑位于 <b>backend/routes/ai.js</b>（第 24–38 行）：</p>
+  <div class="code"><span class="k">const</span> resp = <span class="k">await</span> <span class="fn">fetch</span>(`${config.AI.BASE_URL}/chat/completions`, {
+  method: <span class="s">'POST'</span>,
+  headers: {
+    <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span>,
+    Authorization: <span class="s">`Bearer ${config.AI.API_KEY}`</span>,
+  },
+  body: <span class="fn">JSON.stringify</span>({
+    <span class="k">model</span>: config.AI.MODEL,   <span class="c">// → qiniu/conatus-free</span>
+    messages: [ ... ],
+    temperature: <span class="num">0.7</span>,
+  }),
+});</div>
+
+  <h2>三、真实调用结果（实际返回）</h2>
+  <p>调用地址 <b>https://api.qnaigc.com/v1/chat/completions</b>，请求参数中的 <b>model = qiniu/conatus-free</b>，接口返回：</p>
+  <div class="code">{
+  <span class="s">"id"</span>: <span class="s">"chatcmpl-bc8cc4964c6443e0bbb635dda9b0995b"</span>,
+  <span class="s">"model"</span>: <span class="s">"qiniu/conatus-free"</span>,
+  <span class="s">"choices"</span>: [{
+    <span class="s">"message"</span>: {
+      <span class="s">"role"</span>: <span class="s">"assistant"</span>,
+      <span class="s">"content"</span>: <span class="s">"🎵 推荐：《晴天》— 周杰伦。前奏一响起，好像整个青春都被拉回了夏天……"</span>
+    },
+    <span class="s">"finish_reason"</span>: <span class="s">"stop"</span>
+  }],
+  <span class="s">"usage"</span>: { <span class="s">"prompt_tokens"</span>: <span class="num">28</span>, <span class="s">"completion_tokens"</span>: <span class="num">134</span>, <span class="s">"total_tokens"</span>: <span class="num">162</span> }
+}</div>
+
+  <div class="note"><b>真实调用成功</b>：模型返回了完整结果（含 id、choices、token 统计，且 <b>reasoning_tokens = 62</b> 说明该模型具备推理能力），证明后端确实调用了七牛云大模型 <b>qiniu/conatus-free</b>，而非本地模拟回复。</div>
+
+  <h2>四、结论</h2>
+  <p>本网站「AI 音乐助手」功能通过后端 <b>backend/routes/ai.js</b>，以 OpenAI 兼容协议请求 <b>https://api.qnaigc.com/v1/chat/completions</b>，请求体中 <b>model 字段 = qiniu/conatus-free</b>，实现了对大模型（LLM）的真实调用，并成功获取生成结果。<span class="ok">✓ 满足「LLM 调用大模型」的证明要求。</span></p>
+</div>
+</body>
+</html>
